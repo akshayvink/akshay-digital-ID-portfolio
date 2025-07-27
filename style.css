@@ -1,0 +1,233 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap');
+
+body {
+    overflow: hidden;
+    margin: 0;
+    height: 100vh;
+    background: #121212; /* Dark background */
+    color: #eee;
+    font-family: 'Inter', sans-serif;
+}
+
+
+
+#card-container {
+    position: absolute;
+    width: 340px;
+    height: 520px;
+    perspective: 1500px;
+    z-index: 2;
+}
+
+.card {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05)); /* Subtle gradient for shine */
+    backdrop-filter: blur(15px); /* Slightly more blur */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Slightly more visible border */
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), /* Main shadow */
+                0 0 0 1px rgba(255, 255, 255, 0.1); /* Inner glow/border */
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    cursor: grab;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    border-radius: inherit;
+    transform: translateZ(-2px); /* Adjust for desired thickness */
+    filter: brightness(0.8); /* Make the back slightly darker */
+    z-index: -1;
+}
+
+.card.flip {
+    transform: rotateY(180deg);
+}
+
+.card-hole {
+    position: absolute;
+    top: 15px;
+    width: 20px;    
+    height: 8px;
+    background: #0d0d0d;
+    border-radius: 4px;
+    border: 1px solid rgba(0,0,0,0.5);
+}
+
+.card-hole.left { left: 70px; }
+.card-hole.right { right: 70px; }
+
+.card-content {
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: left;
+    width: 100%;
+    height: 100%;
+    display: flex; /* Keep display flex for content layout */
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    position: absolute;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 13px;
+    backface-visibility: hidden; /* Crucial for 3D flip */
+    transition: opacity 0.4s ease-in-out; /* Smooth opacity transition */
+    user-select: none; /* Prevent text selection */
+}
+
+#card-front {
+    transform: rotateY(0deg);
+    z-index: 2;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#card-back {
+    transform: rotateY(180deg); /* Initially rotated to face away */
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* When card is flipped */
+.card.flip #card-front {
+    transform: rotateY(-180deg); /* Rotate front to face away */
+    opacity: 0;
+    pointer-events: none;
+}
+
+.card.flip #card-back {
+    transform: rotateY(0deg); /* Rotate back to face forward */
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.card.flip #card-back > * {
+    transform: rotateY(-180deg); /* Un-mirror all direct children of card-back */
+}
+
+.id-header {
+    text-align: center;
+    width: 100%;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+.profile-pic {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    margin: 0 auto;
+}
+
+.id-body {
+    width: 100%;
+}
+
+.id-body h2 {
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    color: #fff;
+    margin: 0;
+    font-size: 20px;
+}
+
+.id-body p {
+    text-align: center;
+    margin: 5px 0 15px 0;
+    color: #aaa;
+    font-size: 14px;
+}
+
+.id-details {
+    list-style: none;
+    padding: 0;
+    width: 100%;
+}
+
+.id-details li {
+    font-size: 13px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 6px;
+}
+
+.id-details li strong { color: #fff; }
+
+.command-menu {
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 45%;
+    height: 100%;
+    background: #050505;
+    border-left: 1px solid #333;
+    padding: 20px;
+    box-sizing: border-box;
+    font-family: 'Source Code Pro', monospace;
+    color: #0f0;
+    z-index: 100;
+}
+
+.thread {
+    position: absolute;
+    background: white;
+    width: 2px;
+    transform-origin: top;
+    z-index: 1;
+}
+
+.command-output {
+    height: calc(100% - 60px);
+    overflow-y: auto;
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.command-output ul {
+    list-style: none;
+    padding: 0;
+}
+
+.command-output .directory {
+    color: #00FF00; /* Green */
+}
+
+.command-output .highlight {
+    color: #FFFF00; /* Yellow */
+}
+
+.command-output li::before {
+    content: '> ';
+}
+
+#command-input {
+    caret-color: #0f0; /* Green, same as text */
+}
+
+#command-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #0f0;
+    color: #0f0;
+    padding: 10px 0;
+    font-size: 16px;
+    font-family: 'Source Code Pro', monospace;
+    outline: none;
+}
+
+#command-input::placeholder {
+    color: rgba(0, 255, 0, 0.5);
+}
