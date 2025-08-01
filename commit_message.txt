@@ -1,0 +1,12 @@
+feat: Initial commit of interactive ID card portfolio
+
+This commit introduces the foundational elements of an interactive digital ID card portfolio.
+Users can navigate through different sections of the portfolio (e.g., about, experience, skills)
+by typing commands into a terminal-like interface.
+
+Key features include:
+- index.html: Main HTML structure with the command menu and card container.
+- style.css: Styling for the interactive ID card (with glass effect and thickness), command menu, and physics threads.
+- script.js: JavaScript for the card's physics simulation (gravity, damping, stiffness), command parsing, and dynamic content loading for portfolio sections.
+- idpic.jpg: Profile picture displayed on the ID card.
+- .vscode/: VS Code configuration files.
